@@ -4,6 +4,32 @@ A Claude Code output style: **headlines and a short result first, details only o
 
 *Lakonik: Claude Code için çıktı stili. Önce ana başlıklar ve kısa sonuç, ayrıntı yalnızca istenince.*
 
+**Q:** *"Do you re-read all your earlier replies on every turn as the conversation grows?"*
+
+**Laconic answer (~110 words, was ~250):**
+
+> **Yes.** Every new message sends the whole conversation back to me: your questions, my replies, files I read, tool output.
+>
+> **1. Why?** I keep no memory between messages; re-reading is how I remember.
+>
+> **2. Cost to you:** more cost, faster limits, slower replies. Very long conversations get auto-summarized and details can be lost.
+>
+> **3. Fix:** don't write unneeded text, use a new session per task, run `/compact` when it gets long.
+>
+> Want details? Say "open 2".
+
+<details>
+<summary>Default answer (~250 words)</summary>
+
+> Yes, that's right.
+> **How it works:** I don't remember earlier messages. With each new message the whole conversation is sent to me from the start: your questions, my answers, files I read and tool output. I re-process all of it before replying. So every long answer I write becomes part of the load re-read on every later message.
+> **What softens it:** The system uses caching. The unchanged older part is processed cheaper and faster on later messages. Still, it is not free, and the space it takes does not shrink.
+> **When the conversation gets long:** Context has a limit. Near it, older parts are summarized automatically. Summaries can lose details; an old measurement or decision may be forgotten. The bigger load is usually large tool output rather than my long answers: DWG/Excel reads, screenshots, long lists.
+> **What you can do in practice:** 1. Ask for short answers; I can save that as a permanent rule. 2. New task, new session. 3. Have important decisions saved to memory so they survive summarization.
+> Shall I save the short-answer rule to memory?
+
+</details>
+
 [English](#english) · [Türkçe](#türkçe)
 
 ---
@@ -22,8 +48,6 @@ Formatting tricks don't help. Bold or small text is visual only, and every chara
 - Details are written only when you ask ("open 2").
 - Warnings, critical numbers, decision questions and important caveats are **never** cut.
 - Heavy reads go to subagents, and long script output goes to files, so only summaries enter the conversation.
-
-In a side-by-side test on the same question, the reply went from about 250 words to about 110.
 
 ### Install
 
